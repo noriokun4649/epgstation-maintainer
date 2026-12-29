@@ -1,0 +1,42 @@
+/*
+ * 配色と寸法
+ * Material Design 3のTonal Spotによる中コントラスト配色(基準色 #4C662B / 注意色 #8A5100)
+ */
+
+:root {
+  color-scheme: light dark;
+  --primary: light-dark(#253d05, #c7e79d);
+  --on-primary: light-dark(#ffffff, #172b00);
+  --primary-container: light-dark(#5a7538, #7d9a58);
+  --on-primary-container: light-dark(#ffffff, #000000);
+  --secondary-container: light-dark(#667157, #8a9579);
+  --on-secondary-container: light-dark(#ffffff, #000000);
+  --error: light-dark(#ba1a1a, #ffb4ab);
+  --error-container: light-dark(#cf2c27, #ff5449);
+  --on-error-container: light-dark(#ffffff, #000000);
+  --surface: light-dark(#f9faef, #12140e);
+  --on-surface: light-dark(#0f120c, #ffffff);
+  --on-surface-variant: light-dark(#34382d, #dbdecf);
+  --surface-container-lowest: light-dark(#ffffff, #060804);
+  --surface-container: light-dark(#e8e9de, #262922);
+  --surface-container-high: light-dark(#dcded3, #31332c);
+  --surface-container-highest: light-dark(#d1d2c8, #3c3f37);
+  --outline: light-dark(#505448, #b0b3a5);
+  --outline-variant: light-dark(#6b6f62, #8e9285);
+  --inverse-surface: light-dark(#2f312a, #e2e3d8);
+  --inverse-on-surface: light-dark(#f1f2e6, #282b24);
+  --caution: light-dark(#8a5100, #ffb86e);
+  --on-caution: light-dark(#ffffff, #492900);
+  /* 行の区切り線 */
+  --divider: color-mix(in srgb, var(--outline-variant) 45%, transparent);
+  --elevation-3: 0 1px 3px rgb(0 0 0 / 30%), 0 4px 8px 3px rgb(0 0 0 / 15%);
+  --navigation-size: 5rem;
+  --margin: 1rem;
+}
+
+/* 広い画面(600dp以上) */
+@media (min-width: 37.5rem) {
+  :root {
+    --margin: 1.5rem;
+  }
+}

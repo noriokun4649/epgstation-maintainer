@@ -1,0 +1,80 @@
+/* 要素の初期設定 */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  background: var(--surface);
+  color: var(--on-surface);
+  font:
+    400 0.875rem/1.25rem Roboto,
+    "Noto Sans JP",
+    "Hiragino Sans",
+    "Yu Gothic UI",
+    sans-serif;
+}
+
+h1,
+h2,
+p,
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+h1 {
+  font-weight: 400;
+  font-size: 1.375rem;
+  line-height: 1.75rem;
+}
+
+svg {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: currentColor;
+}
+
+button,
+input,
+select {
+  color: inherit;
+  font: inherit;
+}
+
+button {
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
+
+main {
+  padding: 0 0 calc(var(--navigation-size) + 6rem);
+}
+
+/* 広い画面(600dp以上) */
+@media (min-width: 37.5rem) {
+  main {
+    padding-bottom: 6rem;
+  }
+}
+
+/* 動きの抑制 */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

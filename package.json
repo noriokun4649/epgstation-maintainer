@@ -1,0 +1,19 @@
+{
+  "name": "epgstation-maintainer",
+  "version": "1.0.0",
+  "description": "EPGStationの録画データベース保守ツール",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "tsc -p src/server && tsc -p src/client",
+    "start": "node dist/server/main.js"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "typescript": "7.1.2"
+  }
+}

@@ -1,0 +1,38 @@
+services:
+  epgstation-maintainer:
+    build: .
+    init: true
+    restart: unless-stopped
+    ports:
+      - "8890:8890"
+    environment:
+      TZ: Asia/Tokyo
+      # IPアドレス以外の名前で開く場合の許可(カンマ区切り)
+      ALLOWED_HOSTS: ""
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    volumes:
+      # このツールの設定とDBのバックアップ
+      - ./data:/data
+      # 画面で指定するフォルダー(ホストと同じパスでの共有)
+      - /mnt:/mnt
+      - ~/EPGStation:/EPGStation
+      # pcscdのソケット(Mirakurunコンテナの公式構成の場合)
+      - /opt/mirakurun/run/pcscd:/run/pcscd
+      # ホストのpcscdの場合
+      # - /run/pcscd:/run/pcscd
+    cap_drop:
+      - ALL
+    # 元ファイルの所有者と権限の引き継ぎ用
+    cap_add:
+      - CHOWN
+      - DAC_OVERRIDE
+      - FOWNER
+    security_opt:
+      - no-new-privileges:true
+    stop_grace_period: 30s
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"

@@ -1,0 +1,70 @@
+/* 設定画面 */
+
+.settings {
+  max-width: 45rem;
+}
+
+.settings form {
+  padding: 0 var(--margin);
+}
+
+.settings h2 {
+  margin: 2rem 0 1rem;
+  color: var(--primary);
+  font-weight: 500;
+  font-size: 0.875rem;
+}
+
+.settings form > h2:first-child {
+  margin-top: 0.5rem;
+}
+
+.settings form .description {
+  margin: 0.5rem 0 1rem;
+  padding: 0;
+}
+
+.settings .field,
+.root {
+  margin-bottom: 1rem;
+}
+
+.root {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.root .field {
+  margin-bottom: 0;
+}
+
+.root .field:first-child {
+  flex: 0 1 11rem;
+}
+
+.root .icon-button {
+  margin-top: 1rem;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 1rem;
+}
+
+/* 狭い画面(600dp未満) */
+@media (max-width: 37.49rem) {
+  .root {
+    flex-wrap: wrap;
+  }
+
+  .root .field:first-child {
+    flex: 1;
+  }
+
+  .root .field:nth-child(2) {
+    flex: 1 0 100%;
+    order: 1;
+  }
+}

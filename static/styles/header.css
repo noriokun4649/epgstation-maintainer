@@ -1,0 +1,57 @@
+/* トップアプリバー */
+
+.app-bar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 4rem;
+  padding: 0.5rem var(--margin);
+  background: var(--surface);
+}
+
+.heading,
+.selection-count {
+  flex: 1;
+  min-width: 0;
+}
+
+.brand {
+  color: var(--on-surface-variant);
+  font-weight: 500;
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+.selection-bar {
+  padding-left: 0.25rem;
+  background: var(--surface-container-highest);
+}
+
+.selection-count {
+  font-size: 1.125rem;
+}
+
+.recording {
+  color: var(--on-surface-variant);
+}
+
+.recording.is-active {
+  color: var(--error);
+}
+
+/* 狭い画面(600dp未満) */
+@media (max-width: 37.49rem) {
+  .selection-bar {
+    flex-wrap: wrap;
+  }
+}
+
+/* 広い画面(600dp以上) */
+@media (min-width: 37.5rem) {
+  .settings-shortcut {
+    display: none;
+  }
+}
